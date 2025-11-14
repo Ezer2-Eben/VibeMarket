@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeMarket - Centre Commercial 3D Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            overflow-x: hidden;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rotate3d {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.8); }
+        }
+
+        @keyframes downloadPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.8) translateY(-50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease-out forwards;
+        }
+
+        .rotate-3d {
+            animation: rotate3d 20s linear infinite;
+        }
+
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .download-pulse {
+            animation: downloadPulse 2s ease-in-out infinite;
+        }
+
+        .modal-animation {
+            animation: modalFadeIn 0.3s ease-out forwards;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .download-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .store-3d {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .store-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg) scale(1.05);
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #a855f7;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .neon-border {
+            border: 2px solid transparent;
+            background: linear-gradient(#1a1a2e, #1a1a2e) padding-box,
+                        linear-gradient(135deg, #a855f7, #ec4899) border-box;
+        }
+
+        .service-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(168, 85, 247, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%);
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Particles Background -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Navigation Premium -->
+    <nav class="fixed top-0 w-full z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center rotate-3d">
+                        🛍️
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold gradient-text">VibeMarket</h1>
+                        <p class="text-xs text-gray-400">3D Premium Mall Experience</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-purple-400 transition">Accueil</a>
+                    <a href="#stores" class="hover:text-purple-400 transition">Boutiques</a>
+                    <a href="#services" class="hover:text-purple-400 transition">Services</a>
+                    <a href="#download" class="hover:text-purple-400 transition">Télécharger</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="relative">
+                        <span class="text-2xl">🔔</span>
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full text-xs flex items-center justify-center pulse-animation">3</span>
+                    </button>
+                    <button class="text-2xl">🛒</button>
+                    <button class="bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-2 rounded-full font-semibold hover:shadow-2xl transition glow-effect">
+                        Se connecter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section 3D -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-purple-400 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-pink-500 rounded-full blur-3xl animate-pulse"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+            <div class="float-animation mb-8">
+                <h1 class="text-7xl md:text-9xl font-black gradient-text mb-4">
+                    VibeMarket
+                </h1>
+                <div class="text-xl md:text-3xl text-gray-300 mb-8">
+                    🌟 Le Centre Commercial du Futur en 3D 🌟
+                </div>
+            </div>
+
+            <p class="text-xl text-gray-400 mb-12 max-w-3xl mx-auto slide-in">
+                Explorez plus de 500+ boutiques, restaurants et services dans une expérience immersive 3D. 
+                Shopping, divertissement, culture... tout en un seul lieu virtuel !
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 slide-in">
+                <button class="bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-4 rounded-2xl font-bold text-lg hover:scale-110 transition transform glow-effect">
+                    🎮 Visite Virtuelle 3D
+                </button>
+                <a href="#download" class="glass-effect neon-border px-8 py-4 rounded-2xl font-bold text-lg hover:scale-110 transition transform">
+                    📱 Télécharger l'App
+                </a>
+                <button class="glass-effect neon-border px-8 py-4 rounded-2xl font-bold text-lg hover:scale-110 transition transform">
+                    🎯 Découvrir les Offres
+                </button>
+            </div>
+
+            <!-- Stats animées -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+                <div class="glass-effect p-6 rounded-2xl hover:scale-105 transition">
+                    <div class="text-4xl font-bold gradient-text mb-2">500+</div>
+                    <div class="text-gray-400">Boutiques</div>
+                </div>
+                <div class="glass-effect p-6 rounded-2xl hover:scale-105 transition">
+                    <div class="text-4xl font-bold gradient-text mb-2">1M+</div>
+                    <div class="text-gray-400">Visiteurs/mois</div>
+                </div>
+                <div class="glass-effect p-6 rounded-2xl hover:scale-105 transition">
+                    <div class="text-4xl font-bold gradient-text mb-2">24/7</div>
+                    <div class="text-gray-400">Ouvert Non-Stop</div>
+                </div>
+                <div class="glass-effect p-6 rounded-2xl hover:scale-105 transition">
+                    <div class="text-4xl font-bold gradient-text mb-2">4.9⭐</div>
+                    <div class="text-gray-400">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catégories de Boutiques 3D -->
+    <section id="stores" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold gradient-text mb-4">🏬 Nos Boutiques Premium</h2>
+                <p class="text-xl text-gray-400">Cliquez sur une boutique pour découvrir ses produits</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Mode & Lifestyle -->
+                <div class="store-3d glass-effect rounded-2xl p-6 cursor-pointer group" onclick="openStoreModal('mode')">
+                    <div class="text-6xl mb-4 group-hover:scale-125 transition">👗</div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Mode & Style</h3>
+                    <p class="text-gray-400 mb-4">150+ marques de luxe et streetwear</p>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div>• Vêtements Premium</div>
+                        <div>• Chaussures Designer</div>
+                        <div>• Accessoires Mode</div>
+                        <div>• Stylistes Personnels</div>
+                    </div>
+                    <div class="mt-4 w-full bg-gradient-to-r from-pink-500 to-purple-500 py-2 rounded-lg font-semibold text-center">
+                        Explorer 🚀
+                    </div>
+                </div>
+
+                <!-- Tech & Gaming -->
+                <div class="store-3d glass-effect rounded-2xl p-6 cursor-pointer group" onclick="openStoreModal('tech')">
+                    <div class="text-6xl mb-4 group-hover:scale-125 transition">🎮</div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Tech & Gaming</h3>
+                    <p class="text-gray-400 mb-4">Dernières innovations technologiques</p>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div>• Gaming Pro Gear</div>
+                        <div>• Smartphones & PC</div>
+                        <div>• VR/AR Equipment</div>
+                        <div>• Crypto & NFT Store</div>
+                    </div>
+                    <div class="mt-4 w-full bg-gradient-to-r from-blue-500 to-cyan-500 py-2 rounded-lg font-semibold text-center">
+                        Explorer 🚀
+                    </div>
+                </div>
+
+                <!-- Beauté & Wellness -->
+                <div class="store-3d glass-effect rounded-2xl p-6 cursor-pointer group" onclick="openStoreModal('beaute')">
+                    <div class="text-6xl mb-4 group-hover:scale-125 transition">💄</div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Beauté & Spa</h3>
+                    <p class="text-gray-400 mb-4">Soins et produits de luxe</p>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div>• Cosmétiques Bio</div>
+                        <div>• Spa & Massage</div>
+                        <div>• Coiffure & Nail Art</div>
+                        <div>• Parfumerie Exclusive</div>
+                    </div>
+                    <div class="mt-4 w-full bg-gradient-to-r from-pink-400 to-rose-500 py-2 rounded-lg font-semibold text-center">
+                        Explorer 🚀
+                    </div>
+                </div>
+
+                <!-- Food & Restaurants -->
+                <div class="store-3d glass-effect rounded-2xl p-6 cursor-pointer group" onclick="openStoreModal('food')">
+                    <div class="text-6xl mb-4 group-hover:scale-125 transition">🍔</div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Food Court</h3>
+                    <p class="text-gray-400 mb-4">Cuisines du monde entier</p>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div>• 80+ Restaurants</div>
+                        <div>• Food Trucks</div>
+                        <div>• Livraison Express</div>
+                        <div>• Chef Étoilés</div>
+                    </div>
+                    <div class="mt-4 w-full bg-gradient-to-r from-orange-500 to-red-500 py-2 rounded-lg font-semibold text-center">
+                        Explorer 🚀
+                    </div>
+                </div>
+
+                <!-- Divertissement -->
+                <div class="store-3d glass-effect rounded-2xl p-6 cursor-pointer group" onclick="openStoreModal('divertissement')">
+                    <div class="text-6xl mb-4 group-hover:scale-125 transition">🎬</div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Divertissement</h3>
+                    <p class="text-gray-400 mb-4">Cinémas, arcades et événements</p>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div>• Cinéma IMAX 4DX</div>
+                        <div>• Arcade Gaming Zone</div>
+                        <div>• Bowling & Karting</div>
+                        <div>• Concerts Live</div>
+                    </div>
+                    <div class="mt-4 w-full bg-gradient-to-r from-purple-500 to-indigo-500 py-2 rounded-lg font-semibold text-center">
+                        Explorer 🚀
+                    </div>
+                </div>
+
+                <!-- Sport & Fitness -->
+                <div class="store-3d glass-effect rounded-2xl p-6 cursor-pointer group" onclick="openStoreModal('sport')">
+                    <div class="text-6xl mb-4 group-hover:scale-125 transition">⚽</div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Sport & Fitness</h3>
+                    <p class="text-gray-400 mb-4">Équipements et centres sportifs</p>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div>• Gym Ultramoderne</div>
+                        <div>• Equipment Pro</div>
+                        <div>• Yoga & Pilates</div>
+                        <div>• Personal Trainers</div>
+                    </div>
+                    <div class="mt-4 w-full bg-gradient-to-r from-green-500 to-teal-500 py-2 rounded-lg font-semibold text-center">
+                        Explorer 🚀
+                    </div>
+                </div>
+
+                <!-- Maison & Déco -->
+                <div class="store-3d glass-effect rounded-2xl p-6 cursor-pointer group" onclick="openStoreModal('maison')">
+                    <div class="text-6xl mb-4 group-hover:scale-125 transition">🏠</div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Maison & Déco</h3>
+                    <p class="text-gray-400 mb-4">Mobilier et décoration design</p>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div>• Meubles Design</div>
+                        <div>• Art & Galeries</div>
+                        <div>• Smart Home Tech</div>
+                        <div>• Décoration Exclusive</div>
+                    </div>
+                    <div class="mt-4 w-full bg-gradient-to-r from-yellow-500 to-orange-500 py-2 rounded-lg font-semibold text-center">
+                        Explorer 🚀
+                    </div>
+                </div>
+
+                <!-- Enfants & Jouets -->
+                <div class="store-3d glass-effect rounded-2xl p-6 cursor-pointer group" onclick="openStoreModal('enfants')">
+                    <div class="text-6xl mb-4 group-hover:scale-125 transition">🧸</div>
+                    <h3 class="text-2xl font-bold mb-2 gradient-text">Kids & Toys</h3>
+                    <p class="text-gray-400 mb-4">Paradis des enfants</p>
+                    <div class="space-y-2 text-sm text-gray-500">
+                        <div>• Jouets & Games</div>
+                        <div>• Parc d'Attractions</div>
+                        <div>• Éducation & Loisirs</div>
+                        <div>• Garderie Premium</div>
+                    </div>
+                    <div class="mt-4 w-full bg-gradient-to-r from-pink-400 to-purple-400 py-2 rounded-lg font-semibold text-center">
+                        Explorer 🚀
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Téléchargement Application -->
+    <section id="download" class="py-20 download-section relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold gradient-text mb-4">📥 Télécharger VibeMarket</h2>
+                <p class="text-xl text-gray-300">Installez l'application desktop pour une expérience complète</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Application Preview -->
+                <div class="relative">
+                    <div class="glass-effect rounded-3xl p-8 download-pulse">
+                        <div class="bg-black rounded-2xl p-6 border-2 border-purple-500/30">
+                            <div class="flex items-center space-x-3 mb-6">
+                                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                                    🛍️
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">VibeMarket Desktop</h3>
+                                    <p class="text-gray-400 text-sm">Version 2.1.0</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                                    <span class="text-gray-300">Taille:</span>
+                                    <span class="text-white font-semibold">156 MB</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                                    <span class="text-gray-300">Système:</span>
+                                    <span class="text-white font-semibold">Windows 10/11</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
+                                    <span class="text-gray-300">Dernière mise à jour:</span>
+                                    <span class="text-white font-semibold">14 Nov 2024</span>
+                                </div>
+                            </div>
+
+                            <!-- Bouton de téléchargement principal -->
+                            <a href="VibeMarket Setup 1.0.0.exe" 
+                               download 
+                               class="w-full download-gradient py-4 rounded-xl font-bold text-lg text-white text-center block hover:shadow-2xl transition-all duration-300 transform hover:scale-105 glow-effect">
+                                ⬇️ Télécharger VibeMarket.exe
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Éléments décoratifs -->
+                    <div class="absolute -top-4 -right-4 w-8 h-8 bg-purple-500 rounded-full pulse-animation"></div>
+                    <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-pink-500 rounded-full pulse-animation" style="animation-delay: 0.5s;"></div>
+                </div>
+
+                <!-- Features & Instructions -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-3xl font-bold text-white mb-6">✨ Fonctionnalités Exclusives</h3>
+                        <div class="grid grid-cols-1 gap-4">
+                            <div class="flex items-center space-x-4 p-4 glass-effect rounded-xl hover:scale-105 transition">
+                                <div class="text-2xl feature-icon">🚀</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Performance Optimisée</h4>
+                                    <p class="text-gray-400 text-sm">Chargement 3x plus rapide que la version web</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 glass-effect rounded-xl hover:scale-105 transition">
+                                <div class="text-2xl feature-icon">🎮</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Mode VR Intégré</h4>
+                                    <p class="text-gray-400 text-sm">Support natif des casques VR Oculus et HTC</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 glass-effect rounded-xl hover:scale-105 transition">
+                                <div class="text-2xl feature-icon">💾</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Hors Ligne</h4>
+                                    <p class="text-gray-400 text-sm">Accédez à vos produits favoris sans connexion</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 glass-effect rounded-xl hover:scale-105 transition">
+                                <div class="text-2xl feature-icon">🔒</div>
+                                <div>
+                                    <h4 class="font-bold text-white">Sécurité Renforcée</h4>
+                                    <p class="text-gray-400 text-sm">Chiffrement de bout en bout pour vos données</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instructions d'installation -->
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h4 class="text-xl font-bold text-white mb-4">📋 Guide d'Installation</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start space-x-3">
+                                <span class="w-6 h-6 bg-purple-500 rounded-full text-xs flex items-center justify-center mt-1 flex-shrink-0">1</span>
+                                <p class="text-gray-300">Téléchargez le fichier <code class="bg-gray-800 px-2 py-1 rounded">VibeMarket_Setup_v2.1.0.exe</code></p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="w-6 h-6 bg-purple-500 rounded-full text-xs flex items-center justify-center mt-1 flex-shrink-0">2</span>
+                                <p class="text-gray-300">Exécutez le fichier d'installation en tant qu'administrateur</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="w-6 h-6 bg-purple-500 rounded-full text-xs flex items-center justify-center mt-1 flex-shrink-0">3</span>
+                                <p class="text-gray-300">Suivez les instructions de l'assistant d'installation</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="w-6 h-6 bg-purple-500 rounded-full text-xs flex items-center justify-center mt-1 flex-shrink-0">4</span>
+                                <p class="text-gray-300">Lancez VibeMarket et profitez de l'expérience !</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Versions alternatives -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-effect rounded-2xl p-6 text-center hover:scale-105 transition">
+                    <div class="text-3xl mb-4">🍎</div>
+                    <h4 class="font-bold text-white mb-2">macOS Version</h4>
+                    <p class="text-gray-400 text-sm mb-4">Disponible prochainement</p>
+                    <button class="w-full bg-gray-700 py-3 rounded-lg font-semibold text-gray-400 cursor-not-allowed">
+                        Bientôt disponible
+                    </button>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 text-center hover:scale-105 transition">
+                    <div class="text-3xl mb-4">🐧</div>
+                    <h4 class="font-bold text-white mb-2">Linux Version</h4>
+                    <p class="text-gray-400 text-sm mb-4">Disponible prochainement</p>
+                    <button class="w-full bg-gray-700 py-3 rounded-lg font-semibold text-gray-400 cursor-not-allowed">
+                        Bientôt disponible
+                    </button>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 text-center hover:scale-105 transition">
+                    <div class="text-3xl mb-4">📱</div>
+                    <h4 class="font-bold text-white mb-2">Mobile App</h4>
+                    <p class="text-gray-400 text-sm mb-4">Sur App Store & Google Play</p>
+                    <button class="w-full bg-gradient-to-r from-purple-500 to-pink-500 py-3 rounded-lg font-semibold text-white hover:shadow-xl transition">
+                        Voir les stores
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Premium -->
+    <section id="services" class="py-20 bg-gradient-to-b from-transparent to-black/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold gradient-text mb-4">🌟 Services Exclusifs</h2>
+                <p class="text-xl text-gray-400">Une expérience shopping complète</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service VIP -->
+                <div class="service-card glass-effect rounded-2xl p-8 hover:scale-105 transition">
+                    <div class="text-5xl mb-4">👑</div>
+                    <h3 class="text-2xl font-bold mb-3">VIP Lounge</h3>
+                    <p class="text-gray-400 mb-4">Accès exclusif à notre salon VIP avec conciergerie personnalisée</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Personal Shopper</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Parking Privé</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Priority Access</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Champagne Bar</li>
+                    </ul>
+                </div>
+
+                <!-- Livraison -->
+                <div class="service-card glass-effect rounded-2xl p-8 hover:scale-105 transition">
+                    <div class="text-5xl mb-4">🚁</div>
+                    <h3 class="text-2xl font-bold mb-3">Livraison Express</h3>
+                    <p class="text-gray-400 mb-4">Livraison ultra-rapide par drone en 30 minutes</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Livraison Drone</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Same Day Delivery</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Click & Collect</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Suivi en Temps Réel</li>
+                    </ul>
+                </div>
+
+                <!-- AR/VR Shopping -->
+                <div class="service-card glass-effect rounded-2xl p-8 hover:scale-105 transition">
+                    <div class="text-5xl mb-4">🥽</div>
+                    <h3 class="text-2xl font-bold mb-3">Shopping VR/AR</h3>
+                    <p class="text-gray-400 mb-4">Essayez virtuellement avant d'acheter</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Essayage Virtuel</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Visite 3D Immersive</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> AR Try-On</li>
+                        <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span> Metaverse Store</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 glass-effect border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                            🛍️
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold gradient-text">VibeMarket</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Le centre commercial du futur. Expérience shopping 3D immersive.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white mb-4">Navigation</h4>
+                    <div class="space-y-2 text-sm">
+                        <a href="#home" class="block text-gray-400 hover:text-purple-400 transition">Accueil</a>
+                        <a href="#stores" class="block text-gray-400 hover:text-purple-400 transition">Boutiques</a>
+                        <a href="#download" class="block text-gray-400 hover:text-purple-400 transition">Télécharger</a>
+                        <a href="#services" class="block text-gray-400 hover:text-purple-400 transition">Services</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white mb-4">Support</h4>
+                    <div class="space-y-2 text-sm">
+                        <a href="#" class="block text-gray-400 hover:text-purple-400 transition">Centre d'aide</a>
+                        <a href="#" class="block text-gray-400 hover:text-purple-400 transition">Contact</a>
+                        <a href="#" class="block text-gray-400 hover:text-purple-400 transition">FAQ</a>
+                        <a href="#" class="block text-gray-400 hover:text-purple-400 transition">Status</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white mb-4">Légal</h4>
+                    <div class="space-y-2 text-sm">
+                        <a href="#" class="block text-gray-400 hover:text-purple-400 transition">Conditions d'utilisation</a>
+                        <a href="#" class="block text-gray-400 hover:text-purple-400 transition">Politique de confidentialité</a>
+                        <a href="#" class="block text-gray-400 hover:text-purple-400 transition">Cookies</a>
+                        <a href="#" class="block text-gray-400 hover:text-purple-400 transition">Mentions légales</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 VibeMarket. Tous droits réservés. | 
+                    <span class="text-purple-400">Made with ❤️ for the future of shopping</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal des Boutiques -->
+    <div id="storeModal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0" onclick="closeStoreModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-11/12 max-w-6xl max-h-[90vh] overflow-hidden">
+            <div class="glass-effect rounded-3xl border border-purple-500/30 modal-animation">
+                <!-- Header du Modal -->
+                <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <div id="modalIcon" class="text-4xl"></div>
+                        <div>
+                            <h2 id="modalTitle" class="text-3xl font-bold gradient-text"></h2>
+                            <p id="modalSubtitle" class="text-gray-400"></p>
+                        </div>
+                    </div>
+                    <button onclick="closeStoreModal()" class="text-2xl hover:text-purple-400 transition">✕</button>
+                </div>
+
+                <!-- Contenu du Modal -->
+                <div class="p-6 max-h-[60vh] overflow-y-auto scrollbar-hide">
+                    <div id="modalContent" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Les produits seront injectés ici dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- Footer du Modal -->
+                <div class="p-6 border-t border-gray-700 flex justify-between items-center">
+                    <div class="text-gray-400 text-sm">
+                        <span id="productCount">0</span> produits disponibles
+                    </div>
+                    <button class="bg-gradient-to-r from-purple-500 to-pink-500 px-6 py-3 rounded-xl font-bold hover:scale-105 transition">
+                        Voir tous les produits →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données des produits par boutique
+        const storesData = {
+            mode: {
+                title: "👗 Mode & Style",
+                subtitle: "150+ marques de luxe et streetwear",
+                products: [
+                    { name: "Sac à Main Designer", price: "€299", image: "👜", description: "Sac en cuir véritable, design exclusif", rating: "4.8" },
+                    { name: "Chaussures Luxury", price: "€189", image: "👠", description: "Chaussures en cuir italien", rating: "4.9" },
+                    { name: "Montre Élégante", price: "€459", image: "⌚", description: "Montre automatique suisse", rating: "4.7" },
+                    { name: "Veste en Cuir", price: "€399", image: "🧥", description: "Veste en cuir véritable", rating: "4.6" },
+                    { name: "Bijoux Collection", price: "€159", image: "💎", description: "Collection de bijoux raffinés", rating: "4.8" },
+                    { name: "Parfum Exclusive", price: "€129", image: "🌸", description: "Parfum signature maison", rating: "4.9" }
+                ]
+            },
+            tech: {
+                title: "🎮 Tech & Gaming",
+                subtitle: "Dernières innovations technologiques",
+                products: [
+                    { name: "Casque VR Pro", price: "€599", image: "🥽", description: "Casque réalité virtuelle 8K", rating: "4.7" },
+                    { name: "Smartphone Flagship", price: "€1,199", image: "📱", description: "Dernier modèle 2024", rating: "4.9" },
+                    { name: "PC Gaming Ultra", price: "€2,499", image: "💻", description: "RTX 4090, 32GB RAM", rating: "4.8" },
+                    { name: "Drone 4K", price: "€899", image: "🚁", description: "Drone professionnel avec caméra 4K", rating: "4.6" },
+                    { name: "Smart Watch", price: "€349", image: "⌚", description: "Montre connectée santé", rating: "4.5" },
+                    { name: "Enceinte Smart", price: "€199", image: "🔊", description: "Enceinte intelligente Alexa", rating: "4.4" }
+                ]
+            },
+            beaute: {
+                title: "💄 Beauté & Spa",
+                subtitle: "Soins et produits de luxe",
+                products: [
+                    { name: "Crème Anti-Âge", price: "€89", image: "🧴", description: "Crème premium régénérante", rating: "4.8" },
+                    { name: "Parfum Signature", price: "€139", image: "💫", description: "Parfum exclusif maison", rating: "4.9" },
+                    { name: "Kit Maquillage", price: "€159", image: "💄", description: "Kit complet professionnel", rating: "4.7" },
+                    { name: "Soin Capillaire", price: "€69", image: "💇", description: "Soin cheveux luxe", rating: "4.6" },
+                    { name: "Massage Relaxant", price: "€79", image: "💆", description: "Séance massage 60min", rating: "4.9" },
+                    { name: "Spa Journée", price: "€199", image: "🛁", description: "Forfait spa journée complète", rating: "5.0" }
+                ]
+            },
+            food: {
+                title: "🍔 Food Court",
+                subtitle: "Cuisines du monde entier",
+                products: [
+                    { name: "Menu Gastronomique", price: "€89", image: "🍽️", description: "Menu 5 plats chef étoilé", rating: "4.9" },
+                    { name: "Sushi Premium", price: "€45", image: "🍣", description: "Assortiment sushi frais", rating: "4.8" },
+                    { name: "Pizza Artisanale", price: "€22", image: "🍕", description: "Pizza au feu de bois", rating: "4.7" },
+                    { name: "Burger Gourmet", price: "€18", image: "🍔", description: "Burger wagyu premium", rating: "4.6" },
+                    { name: "Pâtisserie Fine", price: "€12", image: "🍰", description: "Sélection pâtisseries", rating: "4.9" },
+                    { name: "Café Spécialité", price: "€8", image: "☕", description: "Café torréfié maison", rating: "4.8" }
+                ]
+            },
+            divertissement: {
+                title: "🎬 Divertissement",
+                subtitle: "Cinémas, arcades et événements",
+                products: [
+                    { name: "Ticket Cinéma IMAX", price: "€25", image: "🎫", description: "Film en IMAX 4DX", rating: "4.8" },
+                    { name: "Session Bowling", price: "€35", image: "🎳", description: "Session 1h pour 4 personnes", rating: "4.6" },
+                    { name: "Pass Arcade", price: "€20", image: "🕹️", description: "Pass illimité 2h", rating: "4.7" },
+                    { name: "Concert VIP", price: "€150", image: "🎤", description: "Place VIP concert", rating: "4.9" },
+                    { name: "Escape Game", price: "€45", image: "🔐", description: "Session escape game 60min", rating: "4.8" },
+                    { name: "Karting Pro", price: "€55", image: "🏎️", description: "Session karting 15min", rating: "4.7" }
+                ]
+            },
+            sport: {
+                title: "⚽ Sport & Fitness",
+                subtitle: "Équipements et centres sportifs",
+                products: [
+                    { name: "Abonnement Gym", price: "€79/mois", image: "💪", description: "Accès illimité gym", rating: "4.7" },
+                    { name: "Vélo Pro", price: "€1,299", image: "🚴", description: "Vélo de course carbone", rating: "4.8" },
+                    { name: "Tapis de Course", price: "€899", image: "🏃", description: "Tapis running professionnel", rating: "4.6" },
+                    { name: "Coach Personnel", price: "€60/séance", image: "👨‍💼", description: "Séance coaching personnalisé", rating: "4.9" },
+                    { name: "Tenue Sport", price: "€89", image: "👕", description: "Ensemble technique", rating: "4.5" },
+                    { name: "Accessoires Fitness", price: "€45", image: "🏋️", description: "Kit haltères ajustables", rating: "4.4" }
+                ]
+            },
+            maison: {
+                title: "🏠 Maison & Déco",
+                subtitle: "Mobilier et décoration design",
+                products: [
+                    { name: "Canapé Design", price: "€1,299", image: "🛋️", description: "Canapé 3 places design", rating: "4.8" },
+                    { name: "Table à Manger", price: "€899", image: "🍽️", description: "Table bois massif 6 places", rating: "4.7" },
+                    { name: "Lampes Design", price: "€189", image: "💡", description: "Lampe designer édition limitée", rating: "4.6" },
+                    { name: "Décoration Murale", price: "€249", image: "🖼️", description: "Tableau artistique original", rating: "4.5" },
+                    { name: "Literie Premium", price: "€599", image: "🛏️", description: "Ensemble literie luxe", rating: "4.9" },
+                    { name: "Rideaux Sur Mesure", price: "€349", image: "🪟", description: "Rideaux mesure personnalisée", rating: "4.4" }
+                ]
+            },
+            enfants: {
+                title: "🧸 Kids & Toys",
+                subtitle: "Paradis des enfants",
+                products: [
+                    { name: "Poupée Interactive", price: "€59", image: "👶", description: "Poupée qui parle et marche", rating: "4.8" },
+                    { name: "Voiture Télécommandée", price: "€45", image: "🚗", description: "Voiture RC 4x4", rating: "4.7" },
+                    { name: "Jeu de Construction", price: "€39", image: "🧱", description: "Set construction 500 pièces", rating: "4.6" },
+                    { name: "Déguisement Princesse", price: "€29", image: "👸", description: "Costume princesse étincelant", rating: "4.9" },
+                    { name: "Toboggan Maison", price: "€199", image: "🛝", description: "Toboggan intérieur/extérieur", rating: "4.5" },
+                    { name: "Livre Interactif", price: "€25", image: "📚", description: "Livre éducatif interactif", rating: "4.4" }
+                ]
+            }
+        };
+
+        // Particles background animation
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                
+                // Random size
+                const size = Math.random() * 3 + 1;
+                
+                // Random animation delay
+                const delay = Math.random() * 5;
+                
+                particle.style.left = `${posX}vw`;
+                particle.style.top = `${posY}vh`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fonction pour ouvrir le modal d'une boutique
+        function openStoreModal(storeId) {
+            const store = storesData[storeId];
+            if (!store) return;
+
+            const modal = document.getElementById('storeModal');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSubtitle = document.getElementById('modalSubtitle');
+            const modalContent = document.getElementById('modalContent');
+            const productCount = document.getElementById('productCount');
+
+            // Mettre à jour les informations du modal
+            modalIcon.textContent = store.title.split(' ')[0];
+            modalTitle.textContent = store.title;
+            modalSubtitle.textContent = store.subtitle;
+            productCount.textContent = store.products.length;
+
+            // Générer les produits
+            modalContent.innerHTML = store.products.map(product => `
+                <div class="product-card glass-effect rounded-2xl p-4 hover:scale-105 transition cursor-pointer">
+                    <div class="text-6xl text-center mb-4">${product.image}</div>
+                    <h4 class="font-bold text-white text-lg mb-2">${product.name}</h4>
+                    <p class="text-gray-400 text-sm mb-3">${product.description}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold gradient-text">${product.price}</span>
+                        <div class="flex items-center space-x-1">
+                            <span class="text-yellow-400">⭐</span>
+                            <span class="text-white text-sm">${product.rating}</span>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 bg-gradient-to-r from-purple-500 to-pink-500 py-2 rounded-lg font-semibold hover:shadow-xl transition">
+                        Ajouter au panier
+                    </button>
+                </div>
+            `).join('');
+
+            // Afficher le modal
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fonction pour fermer le modal
+        function closeStoreModal() {
+            const modal = document.getElementById('storeModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fermer le modal avec la touche Échap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeStoreModal();
+            }
+        });
+
+        // Initialize particles when page loads
+        document.addEventListener('DOMContentLoaded', createParticles);
+    </script>
+</body>
+</html>
